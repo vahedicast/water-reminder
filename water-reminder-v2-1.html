@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>یادآور آب — Ali Vahedi</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #f7f6f3;
+    --card: #ffffff;
+    --ink: #1a1a1a;
+    --ink2: #666666;
+    --ink3: #b0b0b0;
+    --accent: #1a1a1a;
+    --border: #e8e7e4;
+    --active: #1a1a1a;
+  }
+
+  body {
+    font-family: 'Vazirmatn', sans-serif;
+    min-height: 100vh;
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px 40px;
+  }
+
+  /* ── Card ── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    padding: 36px 32px 28px;
+    width: 100%;
+    max-width: 380px;
+    box-shadow: 0 2px 24px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.04);
+    animation: fadeUp 0.7s cubic-bezier(0.22,1,0.36,1) both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(32px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Header with logo ── */
+  .header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 28px;
+    gap: 10px;
+  }
+  .logo-mark {
+    width: 64px;
+    height: 64px;
+    opacity: 0.92;
+  }
+  .header-text { text-align: center; }
+  .header-text h1 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.3px;
+  }
+  .header-text p {
+    font-size: 0.72rem;
+    color: var(--ink3);
+    margin-top: 3px;
+    font-weight: 400;
+  }
+
+  /* ── Progress ring ── */
+  .ring-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 28px;
+  }
+  .ring-outer {
+    position: relative;
+    width: 110px;
+    height: 110px;
+  }
+  .ring-outer svg { transform: rotate(-90deg); }
+  circle.ring-bg { fill: none; stroke: #f0efec; stroke-width: 5; }
+  circle.ring-fg {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 5;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.7s cubic-bezier(0.4,0,0.2,1);
+  }
+  .ring-center {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 1px;
+  }
+  .ring-pct {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .ring-lbl {
+    font-size: 0.62rem;
+    color: var(--ink3);
+    font-weight: 400;
+  }
+
+  /* drop icon subtle */
+  .drop-svg {
+    animation: float 3s ease-in-out infinite;
+    margin-bottom: 6px;
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50%      { transform: translateY(-5px); }
+  }
+
+  /* ── Stats row ── */
+  .stats {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+  .stat {
+    flex: 1;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 13px 8px;
+    text-align: center;
+    transition: border-color 0.2s;
+  }
+  .stat:hover { border-color: #ccc; }
+  .stat .val {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .stat .lbl {
+    font-size: 0.68rem;
+    color: var(--ink3);
+    margin-top: 4px;
+    font-weight: 400;
+  }
+
+  /* ── Divider ── */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 0 0 20px;
+  }
+
+  /* ── Section label ── */
+  .sec-lbl {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--ink3);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  /* ── Interval slider ── */
+  .slider-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .slider-row input[type=range] {
+    flex: 1;
+    -webkit-appearance: none;
+    height: 3px;
+    border-radius: 99px;
+    background: #e0dfdc;
+    outline: none;
+    cursor: pointer;
+  }
+  .slider-row input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: var(--ink);
+    cursor: pointer;
+    transition: transform 0.15s;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.18);
+  }
+  .slider-row input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.2); }
+  .slider-val {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--ink);
+    min-width: 58px;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  /* ── Status pill ── */
+  .status {
+    text-align: center;
+    padding: 9px 16px;
+    border-radius: 99px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    margin-bottom: 16px;
+    transition: all 0.35s;
+    border: 1px solid var(--border);
+    color: var(--ink3);
+    background: var(--bg);
+  }
+  .status.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+
+  /* ── Buttons ── */
+  .btn-row { display: flex; gap: 10px; margin-bottom: 12px; }
+  .btn {
+    flex: 1;
+    padding: 13px;
+    border-radius: 14px;
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.18s;
+  }
+  .btn:active { transform: scale(0.97); }
+
+  .btn-start {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
+  }
+  .btn-start:hover { background: #333; }
+
+  .btn-stop {
+    background: var(--bg);
+    color: var(--ink);
+    border-color: var(--border);
+  }
+  .btn-stop:hover { border-color: #aaa; }
+
+  .btn-drink {
+    width: 100%;
+    margin-bottom: 20px;
+    background: var(--bg);
+    color: var(--ink);
+    border: 1.5px dashed #ccc;
+    font-size: 0.88rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-drink:hover { border-color: var(--ink); background: #f0efec; }
+
+  /* ripple */
+  .ripple-circle {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(26,26,26,0.12);
+    width: 40px; height: 40px;
+    animation: ripple 0.55s ease-out forwards;
+    pointer-events: none;
+  }
+  @keyframes ripple {
+    from { transform: scale(0); opacity: 1; }
+    to   { transform: scale(5); opacity: 0; }
+  }
+
+  /* ── Log ── */
+  .log-list {
+    max-height: 110px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .log-list::-webkit-scrollbar { width: 3px; }
+  .log-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+  .log-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 10px;
+    background: var(--bg);
+    border-radius: 10px;
+    font-size: 0.75rem;
+    color: var(--ink2);
+    animation: slideIn 0.3s ease both;
+    border: 1px solid var(--border);
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .log-empty {
+    text-align: center;
+    color: var(--ink3);
+    font-size: 0.75rem;
+    padding: 14px;
+  }
+
+  /* ── Toast ── */
+  .toast {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-100px);
+    background: var(--ink);
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 99px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    z-index: 999;
+    transition: transform 0.45s cubic-bezier(0.22,1,0.36,1);
+    box-shadow: 0 8px 28px rgba(0,0,0,0.18);
+    white-space: nowrap;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ── Footer / Credit ── */
+  .credit {
+    margin-top: 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0.45;
+    animation: fadeUp 0.9s 0.2s cubic-bezier(0.22,1,0.36,1) both;
+  }
+  .credit-logo { width: 28px; height: 28px; }
+  .credit p {
+    font-size: 0.7rem;
+    color: var(--ink2);
+    font-weight: 400;
+    letter-spacing: 0.3px;
+  }
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast">وقت آب خوردنه!</div>
+
+<div class="card">
+
+  <!-- Header -->
+  <div class="header">
+    <!-- AV Logo inline SVG -->
+    <svg class="logo-mark" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="40" cy="40" r="38" stroke="#1a1a1a" stroke-width="1.2" opacity="0.12"/>
+      <line x1="18" y1="58" x2="40" y2="20" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round"/>
+      <line x1="40" y1="20" x2="62" y2="58" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round"/>
+      <line x1="27" y1="44" x2="53" y2="44" stroke="#1a1a1a" stroke-width="2.8" stroke-linecap="round"/>
+      <line x1="30" y1="44" x2="40" y2="58" stroke="#888" stroke-width="2.4" stroke-linecap="round"/>
+      <line x1="50" y1="44" x2="40" y2="58" stroke="#888" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="40" cy="20" r="2.5" fill="#1a1a1a"/>
+    </svg>
+    <div class="header-text">
+      <h1>یادآور آب</h1>
+      <p>هیدراته بمون، سالم بمون</p>
+    </div>
+  </div>
+
+  <!-- Ring + drop -->
+  <div class="ring-wrap">
+    <svg class="drop-svg" width="28" height="34" viewBox="0 0 28 34" fill="none">
+      <path d="M14 2 C14 2 2 16 2 22 A12 12 0 0 0 26 22 C26 16 14 2 14 2Z"
+        fill="#a8d8f0" stroke="#5aaedc" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+    </svg>
+    <div class="ring-outer">
+      <svg width="110" height="110" viewBox="0 0 110 110">
+        <circle class="ring-bg" cx="55" cy="55" r="46"/>
+        <circle class="ring-fg" id="progressCircle" cx="55" cy="55" r="46"
+          stroke-dasharray="289"
+          stroke-dashoffset="289"/>
+      </svg>
+      <div class="ring-center">
+        <div class="ring-pct" id="goalPct">۰٪</div>
+        <div class="ring-lbl">هدف روزانه</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat">
+      <div class="val" id="drinkCount">۰</div>
+      <div class="lbl">بار امروز</div>
+    </div>
+    <div class="stat">
+      <div class="val" id="totalMl">۰</div>
+      <div class="lbl">میلی‌لیتر</div>
+    </div>
+    <div class="stat">
+      <div class="val" id="nextIn">--</div>
+      <div class="lbl">دقیقه دیگه</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Interval -->
+  <div class="sec-lbl">فاصله یادآوری</div>
+  <div class="slider-row">
+    <input type="range" id="intervalRange" min="10" max="120" value="60" step="5">
+    <div class="slider-val" id="intervalVal">هر ۶۰ دقیقه</div>
+  </div>
+
+  <!-- Status -->
+  <div class="status" id="statusBar">غیرفعال</div>
+
+  <!-- Buttons -->
+  <div class="btn-row">
+    <button class="btn btn-start" onclick="startReminder()">شروع</button>
+    <button class="btn btn-stop" onclick="stopReminder()">توقف</button>
+  </div>
+  <button class="btn btn-drink" onclick="drinkWater(event)">+ آب خوردم</button>
+
+  <!-- Log -->
+  <div class="sec-lbl">تاریخچه</div>
+  <div class="log-list" id="logList">
+    <div class="log-empty">هنوز چیزی ثبت نشده</div>
+  </div>
+
+</div>
+
+<!-- Credit footer -->
+<div class="credit">
+  <svg class="credit-logo" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <line x1="18" y1="58" x2="40" y2="20" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round"/>
+    <line x1="40" y1="20" x2="62" y2="58" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round"/>
+    <line x1="27" y1="44" x2="53" y2="44" stroke="#1a1a1a" stroke-width="2.8" stroke-linecap="round"/>
+    <line x1="30" y1="44" x2="40" y2="58" stroke="#888" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="50" y1="44" x2="40" y2="58" stroke="#888" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="40" cy="20" r="2.5" fill="#1a1a1a"/>
+  </svg>
+  <p>ساخته شده توسط علی واحدی</p>
+</div>
+
+<script>
+let intervalMin = 60;
+let timerId = null;
+let countdown = null;
+let drinkCount = 0;
+let totalMl = 0;
+let nextMinutes = 0;
+const goalGlasses = 8;
+const ML = 250;
+
+function toP(n) {
+  return String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+}
+
+const rangeEl = document.getElementById('intervalRange');
+rangeEl.addEventListener('input', () => {
+  intervalMin = parseInt(rangeEl.value);
+  document.getElementById('intervalVal').textContent = `هر ${toP(intervalMin)} دقیقه`;
+  if (timerId) { stopReminder(); startReminder(); }
+});
+
+function startReminder() {
+  if (timerId) stopReminder();
+  timerId = setInterval(() => { showToast(); notify(); }, intervalMin * 60 * 1000);
+  nextMinutes = intervalMin;
+  updateCountdown();
+  countdown = setInterval(() => {
+    nextMinutes = nextMinutes <= 1 ? intervalMin : nextMinutes - 1;
+    updateCountdown();
+  }, 60000);
+  const sb = document.getElementById('statusBar');
+  sb.className = 'status active';
+  sb.textContent = `فعال — هر ${toP(intervalMin)} دقیقه`;
+}
+
+function stopReminder() {
+  clearInterval(timerId); clearInterval(countdown);
+  timerId = countdown = null;
+  const sb = document.getElementById('statusBar');
+  sb.className = 'status';
+  sb.textContent = 'غیرفعال';
+  document.getElementById('nextIn').textContent = '--';
+}
+
+function updateCountdown() {
+  document.getElementById('nextIn').textContent = toP(nextMinutes);
+}
+
+function showToast() {
+  const t = document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+function notify() {
+  if ('Notification' in window && Notification.permission === 'granted')
+    new Notification('یادآور آب', { body: 'وقت آب خوردنه! 💧' });
+}
+
+function drinkWater(e) {
+  drinkCount++;
+  totalMl += ML;
+
+  // ripple
+  const btn = e.currentTarget;
+  const r = btn.getBoundingClientRect();
+  const rip = document.createElement('div');
+  rip.className = 'ripple-circle';
+  rip.style.left = (e.clientX - r.left - 20) + 'px';
+  rip.style.top  = (e.clientY - r.top  - 20) + 'px';
+  btn.appendChild(rip);
+  setTimeout(() => rip.remove(), 600);
+
+  document.getElementById('drinkCount').textContent = toP(drinkCount);
+  document.getElementById('totalMl').textContent    = toP(totalMl);
+
+  const pct = Math.min(Math.round(drinkCount / goalGlasses * 100), 100);
+  document.getElementById('goalPct').textContent = toP(pct) + '٪';
+  document.getElementById('progressCircle').style.strokeDashoffset = 289 - (289 * pct / 100);
+
+  if (timerId) { nextMinutes = intervalMin; updateCountdown(); }
+  addLog();
+}
+
+function addLog() {
+  const list = document.getElementById('logList');
+  const empty = list.querySelector('.log-empty');
+  if (empty) empty.remove();
+  const now = new Date();
+  const t = now.toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' });
+  const item = document.createElement('div');
+  item.className = 'log-item';
+  item.innerHTML = `<span>${t} — یک لیوان آب</span><span style="color:#b0b0b0;font-size:0.7rem">${toP(ML)} ml</span>`;
+  list.insertBefore(item, list.firstChild);
+  if (list.children.length > 7) list.removeChild(list.lastChild);
+}
+
+if ('Notification' in window && Notification.permission === 'default')
+  Notification.requestPermission();
+
+document.getElementById('intervalVal').textContent = `هر ${toP(intervalMin)} دقیقه`;
+</script>
+</body>
+</html>
